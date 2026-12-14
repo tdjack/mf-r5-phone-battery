@@ -33,6 +33,8 @@ class Candidate:
         if self.text.startswith(("I'm", "I ", "At 3%")):
             points += 2  # first-person battery, not a narrator
         points += 3 * sum(detail in self.text for detail in SPECIFIC_DETAILS)
+        if "instead of" in self.text:
+            points += 3  # names the owner's choice, not just a complaint
         points += max(0, MAX_WORDS - self.words)  # economy of words
         if self.text.count(".") == 1 and self.text.endswith("."):
             points += 2  # a single sentence
